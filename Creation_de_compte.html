@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créer un compte - Kassafit</title>
+    <link rel="stylesheet" href="Creation_de_compte.css">
+</head>
+
+<body>
+    <header class="entete">
+        <a href="Acceuil.html" class="logo">Kassafit</a>
+        <nav>
+            <ul class="menu">
+                <li><a href="Acceuil.html">Accueil</a></li>
+                <li>Catégories</li>
+                <li><a href="sets.html">Sets</a></li>
+                <li><a href="tops.html">Tops</a></li>
+                <li><a href="bottoms.html">Bottoms</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <article class="carte">
+                <h1>Créer un compte</h1>
+
+                <form id="inscription" method="post" action="inscription.php" novalidate>
+                    <!-- novalidate est un attribut HTML qui empêche le navigateur de valider automatiquement le formulaire avant de l'envoyer. Cela permet de gérer la validation du formulaire côté serveur ou via JavaScript, offrant ainsi un contrôle plus précis sur les messages d'erreur et la logique de validation. -->
+                    <fieldset>
+                        <legend>Civilité</legend>
+                        <div class="radios">
+                            <label><input type="radio" name="civilite" value="Femme" checked> Femme</label>
+                            <label><input type="radio" name="civilite" value="Homme"> Homme</label>
+                        </div>
+                    </fieldset>
+                     
+                    <!-- l attribut name est importante, c est elle qui est utilisée dans le script PHP pour récupérer les valeurs du formulaire -->
+                    name doit etre dans label pas dans input
+                        <div class="champ">
+                            <label for="prenom">Prénom</label>
+                            <input type="text" id="prenom" name="prenom">
+                        </div>
+                        <div class="champ">
+                            <label for="nom">Nom</label>
+                            <input type="text" id="nom" name="nom">
+                        </div>
+                    </div>
+
+                    <div class="champ">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email">
+                    </div>
+<!-- je pense hadi blach f lcreation de compte
+                    <div class="champ">
+                        <label for="categorie">Catégorie préférée</label>
+                        <select id="categorie" name="categorie">
+                            <option value="Sets">Sets</option>
+                            <option value="Tops">Tops</option>
+                            <option value="Bottoms">Bottoms</option>
+                        </select>
+                    </div> -->
+
+                    <div class="champ">
+                        <label for="nouveau-mdp">Mot de passe</label>
+                        <input type="password" id="nouveau-mdp" name="password">
+                    </div>
+
+                    <div class="champ">
+                        <label for="confirmation">Confirmer le mot de passe</label>
+                        <input type="password" id="confirmation" name="confirm">
+                    </div>
+
+                    <div class="options">
+                        <label><input type="checkbox" id="conditions"> J'accepte les conditions d'utilisation</label>
+                    </div>
+
+                    <button type="submit">Créer mon compte</button>
+                    <p id="erreur-inscription"></p>
+
+                    <p class="inscription">Déjà un compte ? <a href="authentification.html">Se connecter</a></p>
+                </form>
+            </article>
+        </section>
+    </main>
+
+    <footer class="pied"></footer>
+
+    <script src="validation.js"></script>
+</body>
+</html>

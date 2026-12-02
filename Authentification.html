@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Kassafit</title>
+    <link rel="stylesheet" href="authentification.css">
+</head>
+
+<body>
+    <header class="entete">
+        <a href="Acceuil.html" class="logo">Kassafit</a>
+        <nav>
+            <ul class="menu">
+                <li><a href="Acceuil.html">Accueil</a></li>
+                <li>Catégories</li>
+                <li><a href="sets.html">Sets</a></li>
+                <li><a href="tops.html">Tops</a></li>
+                <li><a href="bottoms.html">Bottoms</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <article class="carte">
+                <h1>Connexion</h1>
+
+                <form id="connexion" method="post" action="connexion.php">
+                    <div class="champ">
+                        <label for="email">Nom d'utilisateur</label>
+                        <input type="text" id="email" name="email" required>
+                    </div>
+
+                    <div class="champ">
+                        <label for="password">Mot de passe</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+
+                    <div class="options">
+                        <label><input type="checkbox" name="souvenir"> Se souvenir de moi</label>
+                        <a href="#">Mot de passe oublié ?</a>
+                    </div>
+
+                    <button type="submit">Se connecter</button>
+                    <p id="erreur"></p>
+
+                    <p class="inscription">Pas encore de compte ? <a href="Creation_de_compte.html">Créer un compte</a></p>
+                </form>
+            </article>
+        </section>
+    </main>
+
+    <footer class="pied"></footer>
+
+    <script src="connexion.js"></script>
+</body>
+</html>
