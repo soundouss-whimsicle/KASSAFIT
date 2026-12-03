@@ -1,4 +1,4 @@
-﻿<?php require 'config.php'; ?>
+﻿
 <!DOCTYPE html>
 <html lang="fr">
     <head>
@@ -13,6 +13,12 @@
             <a href="Acceuil.html"><img src="logo.png" alt="logo de la marque" width="100" height="auto"></a>
             <!-- class avatar ajusté a droite de la barre de navigation -->
             <a href="Authentification.html"><img src="avatar-utilisateur.png" alt="avatar de l'utilisateur" width="24" height="24" class="avatar"></a>
+            <!-- <?php if (isset($_SESSION['user_id'])): ?>
+            <span>Bonjour <?= htmlspecialchars($_SESSION['prenom']) ?></span>
+            <a href="logout.php">Déconnexion</a>
+            <?php else: ?>
+            <a href="Authentification.html">Connexion</a>
+            <?php endif; ?> -->
             <a href="panier.html"><img src="avatar-panier.png" alt="avatar du panier" width="24" height="24" class="avatar"></a>
         </header>
 

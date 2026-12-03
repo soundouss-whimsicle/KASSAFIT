@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // password_verify() compare le mot de passe saisi avec le hash stocké. Tu ne peux pas comparer avec ==, car le mot de passe est haché. 
         $_SESSION['user_id'] = $user['id'];
         $_SESSION['email']  = $user['email'];
-        header("Location: Acceuil.php");
+        header("Location: Acceuil.html");
         // permet de rediriger l'utilisateur vers la page d'accueil après une connexion réussie.
         exit;
     } else {
