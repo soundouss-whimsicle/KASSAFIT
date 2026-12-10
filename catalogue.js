@@ -163,6 +163,17 @@ function produitCorrespondAuTerme(produit, terme) {
  * ============================================================ */
 
 document.addEventListener("DOMContentLoaded", async () => {
+    // Affiche aussi le nombre d'articles dans les en-têtes du catalogue.
+    const badgePanier = document.querySelector("#badgePanier");
+    if (badgePanier) {
+        const panier = JSON.parse(localStorage.getItem("panier")) || [];
+        let nombreArticles = 0;
+        for (let i = 0; i < panier.length; i++) {
+            nombreArticles += Number(panier[i].quantite) || 0;
+        }
+        badgePanier.textContent = nombreArticles;
+    }
+
     // Nom du fichier de la page courante (ex. « tops.html »).
     const fichier = location.pathname.split("/").pop().toLowerCase();
     const categoriesParPage = {
