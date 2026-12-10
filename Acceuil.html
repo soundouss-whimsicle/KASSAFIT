@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Acceuil</title>
+        <link rel="stylesheet" href="style2.css">
+    </head>
+    <body>
+        <!-- ===== Bandeau d'annonce ===== -->
+        <div>Livraison gratuite dès 500 DH d'achat !</div>
+
+        <!-- ===== En-tête : logo, recherche, icônes ===== -->
+        <header class="enteteAccueil">
+            <!-- Le logo est le premier élément du header. -->
+            <a class="logoAccueil" href="Acceuil.html"><img src="images/logo.png" alt="logo KASSAH" width="100" height="auto"></a>
+
+            <!-- La recherche reste au milieu du header pour catalogue.js. -->
+            <form id="formRecherche">
+                <input type="search" id="rechercheProduits" placeholder="Rechercher" aria-label="Rechercher un produit">
+                <a href="#" id="boutonRecherche" aria-label="Lancer la recherche"><img src="images/avatar-recherche.png" alt="" width="24" height="24"></a>
+            </form>
+
+            <!-- Les icônes sont regroupées tout à droite. -->
+            <div class="actionsAccueil">
+                <a href="Authentification.html" aria-label="Mon compte"><img src="images/avatar-utilisateur.png" alt="" width="24" height="24" class="avatar"></a>
+                <a href="panier.html" aria-label="Mon panier"><img src="images/avatar-panier.png" alt="" width="24" height="24" class="avatar"></a>
+            </div>
+        </header>
+
+        <!-- ===== Menu principal ===== -->
+        <nav>
+            <p>Menu</p>
+            <ul>
+                <li><a href="Acceuil.html">Accueil</a></li>
+                <li><a href="#nouveauxEnsembles">Catégories</a></li>
+                <li><a href="sets.html">Sets</a></li>
+                <li><a href="tops.html">Tops</a></li>
+                <li><a href="bottoms.html">Bottoms</a></li>
+            </ul>
+        </nav>
+
+        <!-- ===== Présentation ===== -->
+        <section>
+            <img src="images/image-presentation.png" alt="image de présentation">
+            <h1>Bienvenue sur notre site</h1>
+            <p>Découvrez nos produits et offres spéciales.</p>
+        </section>
+
+        <!-- ===== Nouveautés (remplies par catalogue.js) ===== -->
+        <section id="nouveauxEnsembles">
+            <h2>Nouveau ensembles</h2>
+        </section>
+
+        <section id="nouveauxHauts">
+            <h2>Nouveaux hauts</h2>
+        </section>
+
+        <section id="nouveauxBas">
+            <h2>Nouveaux bas</h2>
+        </section>
+
+        <!-- ===== Pied de page ===== -->
+        <footer>
+            <a href="Acceuil.html">Aide</a>
+            <p>Trouvez nous sur:</p>
+            <a href="#"><img src="images/instagram.png" alt="avatar d'Instagram" width="24" height="24"></a>
+            <a href="#"><img src="images/facebook.png" alt="avatar de Facebook" width="24" height="24"></a>
+            <a href="#"><img src="images/tiktok.png" alt="avatar de TikTok" width="24" height="24"></a>
+            <p>&copy; 2024 KASSAFIT. Tous droits réservés.</p>
+        </footer>
+
+        <!-- ===== Scripts ===== -->
+        <script src="catalogue.js" defer></script>
+    </body>
+</html>

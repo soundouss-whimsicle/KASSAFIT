@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créer un compte - Kassafit</title>
+    <link rel="stylesheet" href="Creation_de_compte2.css">
+</head>
+
+<body>
+    <!-- ===== En-tête : logo + menu ===== -->
+    <header class="entete">
+        <a href="Acceuil.html" class="logo">Kassafit</a>
+        <nav>
+            <ul class="menu">
+                <li><a href="Acceuil.html">Accueil</a></li>
+                <li>Catégories</li>
+                <li><a href="sets.html">Sets</a></li>
+                <li><a href="tops.html">Tops</a></li>
+                <li><a href="bottoms.html">Bottoms</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ===== Formulaire de création de compte (traité par inscription.php) ===== -->
+    <main>
+        <section>
+            <article class="carte">
+                <h1>Créer un compte</h1>
+
+                <!-- novalidate : empêche le navigateur de valider le formulaire lui-même.
+                     La validation est gérée en JavaScript (et côté serveur en PHP),
+                     ce qui donne un contrôle précis sur les messages d'erreur. -->
+                <form id="inscription" method="post" action="inscription.php" novalidate>
+
+                    <!-- L'attribut name des champs est celui utilisé par PHP ($_POST['...']). -->
+                    <fieldset>
+                        <legend>Civilité</legend>
+                        <div class="radios">
+                            <label><input type="radio" name="civilite" value="Femme" checked> Femme</label>
+                            <label><input type="radio" name="civilite" value="Homme"> Homme</label>
+                        </div>
+                    </fieldset>
+
+                    <div class="champ">
+                        <label for="prenom">Prénom</label>
+                        <input type="text" id="prenom" name="prenom">
+                    </div>
+
+                    <div class="champ">
+                        <label for="nom">Nom</label>
+                        <input type="text" id="nom" name="nom">
+                    </div>
+
+                    <div class="champ">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email">
+                    </div>
+
+                    <!-- Champ désactivé : peut-être à retirer de la création de compte.
+                    <div class="champ">
+                        <label for="categorie">Catégorie préférée</label>
+                        <select id="categorie" name="categorie">
+                            <option value="Sets">Sets</option>
+                            <option value="Tops">Tops</option>
+                            <option value="Bottoms">Bottoms</option>
+                        </select>
+                    </div>
+                    -->
+
+                    <div class="champ">
+                        <label for="nouveau-mdp">Mot de passe</label>
+                        <input type="password" id="nouveau-mdp" name="password">
+                    </div>
+
+                    <div class="champ">
+                        <label for="confirmation">Confirmer le mot de passe</label>
+                        <input type="password" id="confirmation" name="confirm">
+                    </div>
+
+                    <input type="checkbox" id="conditions" name="conditions" value="1" required>
+                    <label for="conditions">
+                        J'accepte les conditions d'utilisation.
+                    </label>
+
+                    <button type="submit">Créer mon compte</button>
+                    <p id="erreur-inscription"></p>
+
+                    <p class="inscription">Déjà un compte ? <a href="Authentification.html">Se connecter</a></p>
+                </form>
+            </article>
+        </section>
+    </main>
+
+    <!-- ===== Pied de page ===== -->
+    <footer class="pied"></footer>
+
+    <script src="inscription.js"></script>
+</body>
+</html>

@@ -1,0 +1,1286 @@
+/**
+ * ============================================================
+ * Fichier : style.css  (THÈME « GIRLY ET MODERNE »)
+ * Rôle    : remplace le style.css d'origine, mêmes classes et mêmes id.
+ *           Aucun HTML ni JavaScript à modifier.
+ * Pages   : Acceuil, Sets, Tops, Bottoms, fiche-produit, panier,
+ *           pages d'administration (header_admin.php).
+ * Sommaire:
+ *   1. Polices et variables (couleurs)
+ *   2. Réinitialisation et page
+ *   3. En-tête, recherche, icônes
+ *   4. Menu principal
+ *   5. Sections, titres, cartes produits
+ *   6. Catalogue : filtres
+ *   7. Fiche produit
+ *   8. Panier
+ *   9. Pied de page
+ *  10. Administration
+ *  11. Responsive (mobile) et animations
+ * ============================================================
+ */
+
+/* ============================================================
+ * 1. POLICES ET VARIABLES (COULEURS)
+ * ============================================================ */
+
+/* Polices Google (nécessitent internet ; sinon Georgia / Segoe UI prennent le relais). */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap");
+
+:root {
+    /* Couleurs d'origine de la marque (conservées) */
+    --color-1: #943B5B;
+    --color-2: #F4E3D9;
+    --color-3: #F7E9DE;
+    --color-4: #B6728B;
+
+    /* Nouvelles couleurs : rose poudré, lilas, crème */
+    --rose: #F277A4;
+    --rose-clair: #FDE2EC;
+    --blush: #FFF5F8;
+    --lilas: #D9C7F5;
+    --lilas-clair: #F3ECFD;
+    --framboise: #D63D7F;
+    --texte: #4A2B3A;
+    --texte-doux: #8C6A7A;
+
+    /* Dégradés */
+    --degrade-bouton: linear-gradient(135deg, #D63D7F 0%, #9A5FE0 100%);
+    --degrade-doux: linear-gradient(135deg, #FFE3EE 0%, #EFE4FF 100%);
+
+    /* Ombres et formes */
+    --ombre: 0 10px 30px rgba(242, 119, 164, 0.18);
+    --ombre-forte: 0 18px 40px rgba(148, 59, 91, 0.22);
+    --rayon: 24px;
+
+    /* Polices */
+    --police-titre: "Playfair Display", Georgia, serif;
+    --police-texte: "Poppins", "Segoe UI", Arial, sans-serif;
+}
+
+/* ============================================================
+ * 2. RÉINITIALISATION ET PAGE
+ * ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Un élément avec l'attribut hidden (utilisé par le JavaScript) doit rester caché. */
+[hidden] {
+    display: none !important;
+}
+
+body {
+    min-height: 100vh;
+    font-family: var(--police-texte);
+    color: var(--texte);
+    background: linear-gradient(180deg, #FFF5F8 0%, #FFFFFF 45%, #F7F1FE 100%) fixed;
+    line-height: 1.5;
+}
+
+::selection {
+    background: var(--rose-clair);
+    color: var(--color-1);
+}
+
+a {
+    color: var(--color-1);
+}
+
+/* Bandeau d'annonce (premier div du body) */
+body > div:first-child {
+    background: var(--degrade-bouton);
+    color: white;
+    text-align: center;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+
+body > div:first-child::before {
+    content: "✦  ";
+}
+
+body > div:first-child::after {
+    content: "  ✦";
+}
+
+/* ============================================================
+ * 3. EN-TÊTE, RECHERCHE, ICÔNES
+ * ============================================================ */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 5%;
+    background: rgba(255, 255, 255, 0.85);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--rose-clair);
+    box-shadow: 0 4px 24px rgba(242, 119, 164, 0.14);
+}
+
+/* Le header aligne le logo, la recherche et les icônes dans cet ordre. */
+.enteteAccueil {
+    gap: 24px;
+}
+
+.actionsAccueil {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Logo */
+header > a > img:not(.avatar),
+header > img {
+    display: block;
+    width: 100px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Fiche produit et panier : le logo est seul à gauche, les icônes passent à droite. */
+header > img {
+    margin-right: auto;
+}
+
+header > img + a {
+    margin-left: auto;
+}
+
+header > a + a {
+    margin-left: 10px;
+}
+
+/* Barre de recherche (header + fiche produit) */
+#formRecherche,
+body > form {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 380px;
+    padding: 4px 8px 4px 18px;
+    background: white;
+    border: 2px solid var(--rose-clair);
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(242, 119, 164, 0.1);
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+#formRecherche:focus-within,
+body > form:focus-within {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 4px rgba(242, 119, 164, 0.18);
+}
+
+/* La marge place la recherche après le logo et garde les icônes à droite. */
+header #formRecherche {
+    flex: 1 1 280px;
+    margin: 0 auto 0 32px;
+}
+
+/* Recherche de la fiche produit (hors header) */
+body > form {
+    margin: 24px auto 0;
+}
+
+#formRecherche input,
+body > form input {
+    width: 100%;
+    padding: 8px;
+    border: none;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+    color: var(--texte);
+}
+
+#formRecherche input::placeholder,
+body > form input::placeholder {
+    color: var(--texte-doux);
+}
+
+#formRecherche a,
+body > form a {
+    display: flex;
+    padding: 7px;
+    border-radius: 50%;
+    background: var(--rose-clair);
+    transition: background 0.25s, transform 0.25s;
+}
+
+#formRecherche a:hover,
+body > form a:hover {
+    background: var(--lilas);
+    transform: scale(1.08);
+}
+
+#formRecherche img,
+body > form img {
+    width: 22px;
+    height: 22px;
+}
+
+/* Icônes compte et panier */
+header a {
+    position: relative;
+}
+
+.avatar {
+    box-sizing: content-box;
+    width: 26px;
+    height: 26px;
+    padding: 8px;
+    border-radius: 50%;
+    background: var(--rose-clair);
+    object-fit: contain;
+    transition: background 0.25s, transform 0.25s;
+}
+
+.avatar:hover {
+    background: var(--lilas);
+    transform: translateY(-2px) scale(1.06);
+}
+
+/* Pastille du nombre d'articles */
+.badge-panier {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--degrade-bouton);
+    box-shadow: 0 0 0 2px white;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 20px;
+    text-align: center;
+}
+
+/* ============================================================
+ * 4. MENU PRINCIPAL
+ * ============================================================ */
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 5%;
+    background: var(--degrade-doux);
+}
+
+nav > p {
+    display: none;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    list-style: none;
+}
+
+nav ul li {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-1);
+}
+
+/* Éléments du menu qui ne sont pas des liens (ex. « Catégories ») */
+nav ul li:not(:has(a)) {
+    padding: 8px 18px;
+    color: var(--texte-doux);
+}
+
+nav ul li a {
+    display: block;
+    padding: 8px 18px;
+    border-radius: 999px;
+    color: inherit;
+    text-decoration: none;
+    transition: background 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+
+nav ul li a:hover {
+    background: white;
+    box-shadow: var(--ombre);
+    transform: translateY(-2px);
+}
+
+/* Menu de l'administration (liens directement dans le header) */
+header nav {
+    padding: 0;
+    gap: 10px;
+    background: transparent;
+}
+
+header nav a {
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--rose-clair);
+    color: var(--color-1);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.25s, color 0.25s;
+}
+
+header nav a:hover {
+    background: var(--degrade-bouton);
+    color: white;
+}
+
+/* ============================================================
+ * 5. SECTIONS, TITRES, CARTES PRODUITS
+ * ============================================================ */
+
+section {
+    padding: 48px 5%;
+    text-align: center;
+}
+
+/* Titre principal : texte en dégradé */
+section h1,
+#panierVide h1 {
+    margin: 20px 0;
+    font-family: var(--police-titre);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    background: var(--degrade-bouton);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: var(--color-1);
+    -webkit-text-fill-color: transparent;
+}
+
+/* Titre de section avec petit trait décoratif */
+section h2 {
+    margin-bottom: 28px;
+    font-family: var(--police-titre);
+    font-size: 1.9rem;
+    color: var(--color-1);
+}
+
+section h2::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin: 10px auto 0;
+    border-radius: 4px;
+    background: var(--degrade-bouton);
+}
+
+section p {
+    margin: 10px 0;
+}
+
+/* Image de présentation de l'accueil */
+section:first-of-type > img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 32px;
+    box-shadow: var(--ombre-forte);
+}
+
+/* Les produits sont présentés en grille. */
+.catalogue-layout section,
+#nouveauxEnsembles,
+#nouveauxHauts,
+#nouveauxBas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 24px;
+    align-content: start;
+}
+
+.catalogue-layout section > h2,
+#nouveauxEnsembles > h2,
+#nouveauxHauts > h2,
+#nouveauxBas > h2 {
+    grid-column: 1 / -1;
+}
+
+/* Message « aucun produit », « impossible de charger »... */
+.messageCatalogue {
+    grid-column: 1 / -1;
+    padding: 32px;
+    background: var(--blush);
+    border: 2px dashed var(--rose-clair);
+    border-radius: var(--rayon);
+    color: var(--texte-doux);
+}
+
+/* Carte produit */
+section article {
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    margin: 0;
+    padding: 14px 14px 20px;
+    overflow: hidden;
+    background: white;
+    border: 1px solid var(--rose-clair);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+section article:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--ombre-forte);
+}
+
+section article img {
+    width: 100%;
+    height: 280px;
+    padding: 8px;
+    object-fit: contain;
+    object-position: center;
+    background: var(--blush);
+    border-radius: 18px;
+    transition: transform 0.4s;
+}
+
+section article:hover img {
+    transform: scale(1.04);
+}
+
+section article h3 {
+    margin: 14px 0 6px;
+    font-family: var(--police-titre);
+    font-size: 1.1rem;
+    color: var(--color-1);
+}
+
+section article p {
+    margin: 4px 0;
+    font-size: 13px;
+    color: var(--texte-doux);
+}
+
+/* 1er paragraphe de la carte : le prix */
+section article p:first-of-type {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--color-1);
+}
+
+/* 3e paragraphe (description) : limité à 2 lignes */
+section article p:nth-of-type(3) {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Dernier paragraphe de la carte : la disponibilité */
+section article p:last-of-type {
+    align-self: center;
+    margin: 8px 0 16px;
+    padding: 4px 14px;
+    background: var(--lilas-clair);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-1);
+}
+
+section article a {
+    align-self: center;
+    margin-top: auto;
+    padding: 11px 26px;
+    background: var(--degrade-bouton);
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(214, 61, 127, 0.3);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.25s, box-shadow 0.25s, filter 0.25s;
+}
+
+section article a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(214, 61, 127, 0.4);
+    filter: brightness(1.06);
+}
+
+/* ============================================================
+ * 6. CATALOGUE : FILTRES
+ * ============================================================ */
+
+.catalogue-layout {
+    display: grid;
+    grid-template-columns: minmax(210px, 260px) minmax(0, 1fr);
+    gap: 28px;
+    padding: 28px 5%;
+    align-items: start;
+}
+
+.catalogue-layout section {
+    padding: 0;
+}
+
+.filtresCatalogue {
+    position: sticky;
+    top: 96px;
+    padding: 22px;
+    background: rgba(255, 255, 255, 0.85);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--rose-clair);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+    text-align: left;
+}
+
+.filtresCatalogue h2 {
+    margin: 0 0 16px;
+    font-size: 1.3rem;
+}
+
+.filtresCatalogue h2::after {
+    margin: 8px 0 0;
+}
+
+.filtresCatalogue > label {
+    display: block;
+    width: 100%;
+    margin: 12px 0 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-1);
+}
+
+.filtresCatalogue select,
+.filtresCatalogue > input {
+    display: block;
+    width: 100%;
+    padding: 10px 14px;
+    background: white;
+    border: 2px solid var(--rose-clair);
+    border-radius: 14px;
+    outline: none;
+    font: inherit;
+    font-size: 14px;
+    color: var(--texte);
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.filtresCatalogue select:focus,
+.filtresCatalogue > input:focus {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 4px rgba(242, 119, 164, 0.18);
+}
+
+.filtresCatalogue fieldset {
+    margin: 16px 0;
+    padding: 10px 12px;
+    border: 2px solid var(--rose-clair);
+    border-radius: 16px;
+}
+
+.filtresCatalogue legend {
+    padding: 0 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-1);
+}
+
+.filtresCatalogue button {
+    width: 100%;
+    padding: 11px 14px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--degrade-bouton);
+    box-shadow: 0 6px 16px rgba(214, 61, 127, 0.3);
+    color: white;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.25s, filter 0.25s;
+}
+
+.filtresCatalogue button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+}
+
+/* Choix en forme de pastilles : tailles (filtres), couleurs et tailles (fiche produit) */
+#optionsTaillesFiltres label,
+#optionsCouleur label,
+#optionsTaille label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 4px;
+    padding: 8px 16px;
+    background: white;
+    border: 2px solid var(--rose-clair);
+    border-radius: 999px;
+    color: var(--color-1);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
+}
+
+/* La vraie case ou le vrai bouton radio est caché : c'est la pastille qui sert de bouton. */
+#optionsTaillesFiltres input,
+#optionsCouleur input,
+#optionsTaille input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#optionsTaillesFiltres label:hover,
+#optionsCouleur label:hover,
+#optionsTaille label:hover {
+    border-color: var(--rose);
+    transform: translateY(-1px);
+}
+
+#optionsTaillesFiltres label:has(input:checked),
+#optionsCouleur label:has(input:checked),
+#optionsTaille label:has(input:checked) {
+    background: var(--degrade-bouton);
+    border-color: transparent;
+    color: white;
+}
+
+#optionsTaillesFiltres label:has(input:focus-visible),
+#optionsCouleur label:has(input:focus-visible),
+#optionsTaille label:has(input:focus-visible) {
+    outline: 3px solid var(--lilas);
+    outline-offset: 2px;
+}
+
+#optionsCouleur label:has(input:disabled),
+#optionsTaille label:has(input:disabled) {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Stock affiché à côté de chaque taille */
+.stockTaille {
+    font-size: 11px;
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+/* ============================================================
+ * 7. FICHE PRODUIT
+ * ============================================================ */
+
+/* La fiche produit est présentée comme une grande carte centrée. */
+section:has(> #form) {
+    max-width: 720px;
+    margin: 32px auto;
+    padding: 32px 28px 36px;
+    background: white;
+    border: 1px solid var(--rose-clair);
+    border-radius: 32px;
+    box-shadow: var(--ombre-forte);
+}
+
+#imageProduit {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    max-height: none;
+    margin: 8px auto 20px;
+    padding: 12px;
+    object-fit: contain;
+    background: var(--blush);
+    border-radius: 28px;
+    box-shadow: var(--ombre);
+    transition: transform 0.3s;
+}
+
+/* Zoom de l'image au survol (classe ajoutée par fiche-produit.js) */
+#imageProduit.zoom {
+    transform: scale(1.05);
+    transition: transform 0.2s ease;
+    cursor: zoom-in;
+}
+
+#descriptionProduit {
+    max-width: 520px;
+    margin: 0 auto 16px;
+    color: var(--texte-doux);
+}
+
+/* Paragraphe du prix */
+section p:has(#prixProduit) {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--color-1);
+}
+
+#form {
+    display: block;
+    width: auto;
+    margin: 0;
+    padding: 0;
+}
+
+#form br {
+    display: none;
+}
+
+#form > label {
+    display: block;
+    margin: 18px 0 6px;
+    font-weight: 700;
+    color: var(--color-1);
+}
+
+/* Choix de la quantité */
+.quantity-selector {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 22px 0 4px;
+    padding: 4px;
+    background: var(--blush);
+    border: 2px solid var(--rose-clair);
+    border-radius: 999px;
+}
+
+.quantity-selector button {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--degrade-bouton);
+    color: white;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.quantity-selector button:hover {
+    transform: scale(1.1);
+}
+
+#quantite {
+    width: 48px;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-weight: 700;
+    color: var(--color-1);
+    text-align: center;
+    -moz-appearance: textfield;
+}
+
+#quantite::-webkit-outer-spin-button,
+#quantite::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Messages d'erreur et de disponibilité */
+#erreurCouleur,
+#erreurTaille {
+    margin: 6px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #B3245F;
+}
+
+#disponibiliteProduit {
+    display: inline-block;
+    margin: 14px 0 0;
+    padding: 6px 16px;
+    background: var(--lilas-clair);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-1);
+}
+
+#erreurCouleur:empty,
+#erreurTaille:empty,
+#disponibiliteProduit:empty {
+    display: none;
+}
+
+/* Bouton « Ajouter au panier » */
+#form button[type="submit"] {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    margin: 22px auto 0;
+    padding: 14px 24px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--degrade-bouton);
+    box-shadow: 0 8px 20px rgba(214, 61, 127, 0.35);
+    color: white;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s, filter 0.25s;
+}
+
+#form button[type="submit"]:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+}
+
+#form button[type="submit"]:disabled {
+    background: #EADCE3;
+    box-shadow: none;
+    color: #A58A98;
+    cursor: not-allowed;
+}
+
+/* ============================================================
+ * 8. PANIER
+ * ============================================================ */
+
+/* Panier vide */
+#panierVide {
+    max-width: 560px;
+    margin: 48px auto;
+    padding: 40px 28px;
+    background: white;
+    border: 1px solid var(--rose-clair);
+    border-radius: 28px;
+    box-shadow: var(--ombre);
+    text-align: center;
+}
+
+#panierVide #imageProduit {
+    max-width: 240px;
+    margin-bottom: 20px;
+}
+
+#panierVide p {
+    margin: 8px 0;
+    color: var(--texte-doux);
+}
+
+#panierVide button {
+    margin-top: 16px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--degrade-bouton);
+    box-shadow: 0 8px 20px rgba(214, 61, 127, 0.35);
+    cursor: pointer;
+    transition: transform 0.25s;
+}
+
+#panierVide button:hover {
+    transform: translateY(-2px);
+}
+
+#panierVide button a {
+    display: block;
+    padding: 12px 28px;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Liste des articles */
+.listePanier {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 5% 56px;
+    overflow-x: auto;
+}
+
+#tablePanier {
+    width: 100%;
+    overflow: hidden;
+    background: white;
+    border: 1px solid var(--rose-clair);
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+}
+
+#tablePanier thead th {
+    padding: 14px 16px;
+    background: var(--degrade-bouton);
+    color: white;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+#tablePanier td {
+    padding: 16px;
+    border-bottom: 1px solid var(--rose-clair);
+    text-align: left;
+}
+
+#tablePanier tbody tr:hover {
+    background: var(--blush);
+}
+
+#tablePanier tfoot th {
+    padding: 12px 16px;
+    color: var(--color-1);
+    text-align: right;
+}
+
+#tablePanier tfoot td {
+    padding: 12px 16px;
+    font-weight: 700;
+    color: var(--color-1);
+}
+
+#tablePanier tfoot tr:last-child th,
+#tablePanier tfoot tr:last-child td {
+    background: var(--lilas-clair);
+    border-bottom: 0;
+    font-size: 1.1rem;
+}
+
+/* Quantité et suppression dans le panier */
+#listeProduits select {
+    padding: 8px 12px;
+    background: white;
+    border: 2px solid var(--rose-clair);
+    border-radius: 12px;
+    font: inherit;
+    color: var(--color-1);
+}
+
+#listeProduits button {
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--rose-clair);
+    color: var(--color-1);
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s, transform 0.25s;
+}
+
+#listeProduits button:hover {
+    background: var(--framboise);
+    color: white;
+    transform: scale(1.08);
+}
+
+/* ============================================================
+ * 9. PIED DE PAGE
+ * ============================================================ */
+
+footer {
+    margin-top: 48px;
+    padding: 36px 15px;
+    background: linear-gradient(135deg, var(--color-1) 0%, #6F3FA0 100%);
+    border-radius: 36px 36px 0 0;
+    color: white;
+    text-align: center;
+}
+
+footer a {
+    margin: 10px;
+    color: white;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+footer img {
+    box-sizing: content-box;
+    width: 24px;
+    height: 24px;
+    margin: 6px;
+    padding: 8px;
+    background: white;
+    border-radius: 50%;
+    vertical-align: middle;
+    transition: transform 0.25s;
+}
+
+footer img:hover {
+    transform: translateY(-3px) scale(1.08);
+}
+
+footer p {
+    margin: 15px 0;
+    opacity: 0.92;
+}
+
+/* ============================================================
+ * 10. ADMINISTRATION
+ * ============================================================ */
+
+header h1 {
+    font-family: var(--police-titre);
+    font-size: 1.4rem;
+    color: var(--color-1);
+}
+
+.administration {
+    width: min(1100px, 92%);
+    margin: 32px auto;
+}
+
+.tableAdmin {
+    width: 100%;
+    margin-top: 20px;
+    overflow: hidden;
+    background: white;
+    border: 1px solid var(--rose-clair);
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+}
+
+.tableAdmin th,
+.tableAdmin td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--rose-clair);
+    text-align: left;
+}
+
+.tableAdmin th {
+    background: var(--degrade-bouton);
+    border-bottom: 0;
+    color: white;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.tableAdmin tbody tr:hover {
+    background: var(--blush);
+}
+
+.tableAdmin a {
+    margin-right: 10px;
+    font-weight: 600;
+    color: var(--color-1);
+}
+
+/* Formulaire d'action compact dans la ligne du tableau. */
+.tableAdmin form {
+    display: inline;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.tableAdmin button {
+    padding: 6px 14px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--rose-clair);
+    color: var(--color-1);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s;
+}
+
+.tableAdmin button:hover {
+    background: var(--framboise);
+    color: white;
+}
+
+.formAdmin {
+    display: grid;
+    gap: 16px;
+    width: 100%;
+    max-width: 720px;
+    margin: 24px auto;
+    padding: 28px;
+    background: white;
+    border: 1px solid var(--rose-clair);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+}
+
+.formAdmin > label,
+.formAdmin fieldset > label {
+    display: grid;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-1);
+}
+
+.formAdmin fieldset > label:has(input[type="checkbox"]) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.formAdmin input,
+.formAdmin select,
+.formAdmin textarea {
+    width: 100%;
+    padding: 10px 14px;
+    background: white;
+    border: 2px solid var(--rose-clair);
+    border-radius: 12px;
+    outline: none;
+    font: inherit;
+    font-size: 14px;
+    color: var(--texte);
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.formAdmin input:focus,
+.formAdmin select:focus,
+.formAdmin textarea:focus {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 4px rgba(242, 119, 164, 0.18);
+}
+
+.formAdmin fieldset {
+    display: grid;
+    gap: 10px;
+    padding: 14px;
+    border: 2px solid var(--rose-clair);
+    border-radius: 16px;
+}
+
+.formAdmin legend {
+    padding: 0 8px;
+    font-weight: 600;
+    color: var(--color-1);
+}
+
+.formAdmin fieldset input[type="checkbox"] {
+    width: auto;
+    accent-color: var(--framboise);
+}
+
+.boutonAdmin,
+.formAdmin button {
+    display: inline-block;
+    padding: 11px 22px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--degrade-bouton);
+    box-shadow: 0 6px 16px rgba(214, 61, 127, 0.3);
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.25s, filter 0.25s;
+}
+
+.boutonAdmin:hover,
+.formAdmin button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+}
+
+.messageErreur {
+    margin: 12px 0;
+    padding: 12px 16px;
+    background: #FFE9EF;
+    border-left: 4px solid var(--framboise);
+    border-radius: 12px;
+    color: #A8325F;
+}
+
+/* ============================================================
+ * 11. RESPONSIVE (MOBILE) ET ANIMATIONS
+ * ============================================================ */
+
+@media screen and (max-width: 768px) {
+
+    .catalogue-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .filtresCatalogue {
+        position: static;
+    }
+
+    header {
+        position: static;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .enteteAccueil {
+        flex-wrap: wrap;
+    }
+
+    header #formRecherche {
+        order: 3;
+        flex-basis: 100%;
+        max-width: 100%;
+        margin: 0;
+    }
+
+    nav ul li {
+        font-size: 14px;
+    }
+
+    section {
+        padding: 32px 5%;
+    }
+
+    section:has(> #form) {
+        margin: 16px;
+        padding: 24px 16px;
+    }
+
+    section article img {
+        height: 250px;
+    }
+
+    section h2 {
+        font-size: 1.5rem;
+    }
+
+    .tableAdmin {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+/* Respecte les personnes qui désactivent les animations dans leur système. */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}

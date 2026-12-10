@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Panier</title>
+        <link rel="stylesheet" href="style2.css">
+        <!-- Bibliothèque Font Awesome (icône de suppression) -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    </head>
+    <body>
+        <!-- ===== Bandeau d'annonce ===== -->
+        <div>Livraison gratuite dès 500 DH d'achat !</div>
+
+        <!-- ===== En-tête : logo, compte, panier (avec compteur) ===== -->
+        <header>
+            <a href="Acceuil.html"><img src="images/logo.png" alt="logo de la marque" width="100" height="auto"></a>
+            <!-- La classe avatar aligne les icônes à droite de la barre de navigation. -->
+            <a href="Authentification.html"><img src="images/avatar-utilisateur.png" alt="avatar de l'utilisateur" width="24" height="24" class="avatar"></a>
+            <a href="panier.html"><img src="images/avatar-panier.png" alt="avatar du panier" width="24" height="24" class="avatar"><span id="badgePanier" class="badge-panier">0</span></a>
+        </header>
+
+        <!-- ===== Panier vide (affiché par panier.js si aucun article) ===== -->
+        <div id="panierVide">
+            <h1>Mon Panier</h1>
+            <img src="images/image-presentation.png" alt="image du produit" id="imageProduit">
+            <p>Votre panier est actuellement vide!</p>
+            <p>Il semblerait que vous n'ayez pas encore trouvé votre coup de cœur.</p>
+            <button><a href="Acceuil.html">Retour à l'accueil</a></button>
+        </div>
+
+        <!-- ===== Liste des articles du panier ===== -->
+        <section class="listePanier">
+            <table id="tablePanier" hidden>
+                <thead>
+                    <tr>
+                        <th>Produit</th>
+                        <th>Prix unitaire</th>
+                        <th>Quantité</th>
+                        <th>Sous-total</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <!-- Lignes créées par panier.js -->
+                <tbody id="listeProduits"></tbody>
+
+                <!-- Totaux -->
+                <tfoot>
+                    <tr>
+                        <th colspan="3">Total des produits</th>
+                        <td id="totalProduits">0 DH</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <th colspan="3">Frais de livraison</th>
+                        <td id="fraisLivraison">0 DH</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <th colspan="3">Total à payer</th>
+                        <td id="prixTotal">0 DH</td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+
+        <!-- ===== Pied de page ===== -->
+        <footer>
+            <a href="Acceuil.html">Aide</a>
+            <p>Trouvez nous sur:</p>
+            <a href="#"><img src="images/instagram.png" alt="avatar d'Instagram" width="24" height="24"></a>
+            <a href="#"><img src="images/facebook.png" alt="avatar de Facebook" width="24" height="24"></a>
+            <a href="#"><img src="images/tiktok.png" alt="avatar de TikTok" width="24" height="24"></a>
+            <p>&copy; 2024 KASSAFIT. Tous droits réservés.</p>
+        </footer>
+
+        <!-- ===== Scripts ===== -->
+        <script src="panier.js" defer></script>
+    </body>
+</html>

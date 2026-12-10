@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>FICHE PRODUIT</title>
+        <link rel="stylesheet" href="style2.css">
+    </head>
+    <body>
+        <!-- ===== Bandeau d'annonce ===== -->
+        <div>Livraison gratuite dès 500 DH d'achat !</div>
+
+        <!-- ===== En-tête : logo, compte, panier (avec compteur) ===== -->
+        <header>
+            <img src="logo.png" alt="logo de la marque" width="100" height="auto">
+
+            <a href="Authentification.html">
+                <img src="images/avatar-utilisateur.png" alt="avatar de l'utilisateur" width="24" height="24" class="avatar">
+            </a>
+
+            <a href="panier.html">
+                <img src="images/avatar-panier.png" alt="avatar du panier" width="24" height="24" class="avatar">
+                <span id="badgePanier" class="badge-panier">0</span>
+            </a>
+        </header>
+
+        <!-- ===== Menu principal ===== -->
+        <nav>
+            <p>Menu</p>
+            <ul>
+                <li><a href="Acceuil.html">Accueil</a></li>
+                <li>Catégories</li>
+                <li><a href="sets.html">Sets</a></li>
+                <li><a href="tops.html">Tops</a></li>
+                <li><a href="bottoms.html">Bottoms</a></li>
+            </ul>
+        </nav>
+
+        <!-- ===== Recherche ===== -->
+        <form>
+            <input type="text" placeholder="Rechercher">
+            <a href="#">
+                <img src="images/avatar-recherche.png" alt="avatar de recherche" width="24" height="24">
+            </a>
+        </form>
+
+        <!-- ===== Produit (rempli par fiche-produit.js) ===== -->
+        <section>
+            <h1 id="nomProduit">nom du produit</h1>
+
+            <img src="images/image-presentation.png" id="imageProduit" alt="image du produit">
+
+            <p id="descriptionProduit">description du produit</p>
+
+            <p>Prix : <span id="prixProduit">—</span> DH</p>
+
+            <!-- Formulaire d'ajout au panier -->
+            <form action="panier.html" method="post" id="form">
+
+                <!-- Choix de la couleur -->
+                <label>Couleur :</label>
+                <div id="optionsCouleur"></div>
+
+                <br><br>
+
+                <!-- Choix de la quantité -->
+                <div class="quantity-selector">
+                    <button type="button" id="moins">-</button>
+                    <input type="number" id="quantite" name="quantite" value="1" min="1" readonly>
+                    <button type="button" id="plus">+</button>
+                </div>
+
+                <br><br>
+
+                <!-- Choix de la taille -->
+                <label>Taille :</label>
+                <div id="optionsTaille"></div>
+
+                <!-- Messages d'erreur et de disponibilité -->
+                <p id="erreurCouleur"></p>
+                <p id="erreurTaille"></p>
+                <p id="disponibiliteProduit"></p>
+
+                <input type="hidden" id="idProduit" name="product_id" value="">
+
+                <button type="submit" disabled>Ajouter au panier</button>
+            </form>
+        </section>
+
+        <!-- ===== Pied de page ===== -->
+        <footer>
+            <a href="Acceuil.html">Aide</a>
+            <p>Trouvez-nous sur :</p>
+
+            <a href="#">
+                <img src="instagram.png" alt="avatar d'Instagram" width="24" height="24">
+            </a>
+
+            <a href="#">
+                <img src="facebook.png" alt="avatar de Facebook" width="24" height="24">
+            </a>
+
+            <a href="#">
+                <img src="tiktok.png" alt="avatar de TikTok" width="24" height="24">
+            </a>
+
+            <p>&copy; 2024 KASSAFIT. Tous droits réservés.</p>
+        </footer>
+
+        <!-- ===== Scripts ===== -->
+        <script src="produits-test.js" defer></script>
+        <script src="catalogue.js" defer></script>
+        <script src="fiche-produit.js" defer></script>
+    </body>
+</html>
